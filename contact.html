@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Contact Project Everest LLC for Retemi pilot information, support, or privacy requests.">
+  <meta name="description" content="Contact Project Everest LLC about the Retemi private pilot or privacy.">
   <title>Contact — Retemi</title>
   <link rel="icon" href="assets/retemi-launcher-master.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="accessibility.css">
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="contact.css">
+  <script src="pilot-request.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -31,15 +32,21 @@
     <p class="lead">Choose the address that fits your question. If your device does not open an email app, copy the address and suggested subject into your preferred email service.</p>
 
     <div class="contact-grid">
-      <section id="pilot" class="contact-card" aria-labelledby="pilot-heading">
+      <section id="pilot" class="contact-card pilot-request-card" aria-labelledby="pilot-heading">
         <p class="eyebrow">Private pilot</p>
-        <h2 id="pilot-heading">Pilot information and support</h2>
-        <p>For pilot information, prospective participants, coaches, caregivers, organizations, or general Retemi support.</p>
-        <p class="contact-label">Email address</p>
-        <p class="contact-value">ceo@projecteverest.company</p>
-        <p class="contact-label">Suggested subject</p>
-        <p class="contact-value">Retemi pilot interest</p>
-        <a class="button" href="mailto:ceo@projecteverest.company?subject=Retemi%20pilot%20interest">Open email app</a>
+        <h2 id="pilot-heading">Request a pilot invitation</h2>
+        <p>Texas adults may request consideration for Retemi’s limited, invitation-only general-wellness pilot.</p>
+        <form id="pilot-request-form" novalidate>
+          <input type="hidden" id="form-started-at" name="form_started_at" value="">
+          <div class="form-field honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="form-field"><label for="pilot-name">Name</label><input id="pilot-name" name="full_name" type="text" maxlength="120" autocomplete="name" required></div>
+          <div class="form-field"><label for="pilot-email">Email</label><input id="pilot-email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+          <fieldset><legend>Eligibility</legend><label class="checkbox-row"><input name="adult_eligible" type="checkbox" required><span>I certify that I am 18 or older.</span></label><label class="checkbox-row"><input name="texas_eligible" type="checkbox" required><span>I certify that I am a Texas resident.</span></label></fieldset>
+          <div class="form-field"><label for="interest-reason">Why are you interested? <span class="optional">Optional</span></label><textarea id="interest-reason" name="interest_reason" maxlength="500" rows="4" aria-describedby="interest-help"></textarea><small id="interest-help">Do not include diagnoses, medical records, health history, passwords, or access codes.</small></div>
+          <p class="form-disclosure">Project Everest will use this information to review your request and contact you about the pilot. Read the <a href="privacy.html">Pilot Privacy Notice</a>. Submitting a request does not create an account, grant admission, or guarantee acceptance.</p>
+          <button class="button" type="submit">Request pilot invitation</button><div id="pilot-request-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+        <details class="support-fallback"><summary>Have a general pilot question instead?</summary><p>Email <strong>ceo@projecteverest.company</strong>. Do not send health information, passwords, or access codes.</p><a href="mailto:ceo@projecteverest.company?subject=Retemi%20pilot%20question">Open email app</a></details>
       </section>
 
       <section id="privacy" class="contact-card" aria-labelledby="privacy-heading">
