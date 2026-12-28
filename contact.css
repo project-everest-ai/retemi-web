@@ -41,8 +41,26 @@
   margin-top: 34px;
 }
 
+.pilot-request-card { grid-column: span 2; }
+.pilot-request-card form { max-width: 720px; margin-top: 26px; }
+.form-field { display: grid; gap: 7px; margin-bottom: 18px; }
+.form-field label, .pilot-request-card legend { color: var(--ink); font-weight: 750; }
+.form-field input, .form-field textarea { box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: white; font: inherit; }
+.form-field input:focus, .form-field textarea:focus { border-color: var(--teal-dark); outline: 3px solid color-mix(in srgb, var(--teal) 28%, transparent); }
+.form-field small, .optional, .form-disclosure { color: #586276; font-size: .9rem; }
+.pilot-request-card fieldset { display: grid; gap: 10px; margin: 0 0 20px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.checkbox-row { display: flex; gap: 10px; align-items: flex-start; }
+.checkbox-row input { width: 20px; height: 20px; margin: 2px 0 0; }
+.form-status { min-height: 1.5em; margin-top: 18px; font-weight: 700; }
+.form-status[data-state="error"] { color: #9c2f2f; }
+.form-status[data-state="success"] { color: #17633f; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.support-fallback { margin-top: 28px; }
+
 @media (max-width: 780px) {
   .contact-grid {
     grid-template-columns: 1fr;
   }
+
+  .pilot-request-card { grid-column: auto; }
 }
