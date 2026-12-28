@@ -33,7 +33,9 @@ jobs:
           test -f _site/index.html
           test -f _site/robots.txt
           test -z "$(find _site -type l -print -quit)"
-          test -z "$(find _site -type f ! -name '*.html' ! -name '*.css' ! -name '*.svg' ! -name '*.txt' ! -name '.nojekyll' -print -quit)"
+          # Allow only the reviewed pilot form script; reject every other JS asset.
+          test -z "$(find _site -type f ! -name '*.html' ! -name '*.css' ! -name '*.svg' ! -name '*.txt' ! -name '*.js' ! -name '.nojekyll' -print -quit)"
+          test "$(find _site -type f -name '*.js' -print)" = "_site/pilot-request.js"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
