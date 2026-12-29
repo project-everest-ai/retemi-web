@@ -18,6 +18,7 @@
       adult_eligible: data.get("adult_eligible") === "on",
       texas_eligible: data.get("texas_eligible") === "on",
       interest_reason: data.get("interest_reason"), website: data.get("website"),
+      device_platform: data.get("device_platform"),
       form_started_at: Number(data.get("form_started_at")),
     };
     try {
